@@ -1,0 +1,36 @@
+<?php
+session_start();
+require '../../vendor/autoload.php';
+require '../../dbconn.php';
+
+use Hashids\Hashids;
+$hashids = new Hashids('my_secret_salt', 8);
+
+if (!isset($_GET['ids']) || !isset($_GET['token']) || $_GET['token'] !== $_SESSION['csrf_token']) {
+    header("Location: ../../dashboard/admin.php");
+    exit();
+}
+
+$ids = explode(',', $_GET['ids']);
+$success_count = 0;
+
+foreach ($ids as $hashed_id) {
+    $id = $hashids->decode($hashed_id)[0] ?? null;
+    if ($id) {
+        $stmt = $conn->prepare("DELETE FROM items WHERE item_id = ? AND item_status = 'pending'");
+        $stmt->bind_param("i", $id);
+        if ($stmt->execute()) {
+            $success_count++;
+        }
+    }
+}
+
+$_SESSION['flash_message'] = "$success_count requests declined.";
+$_SESSION['flash_type'] = "success";
+
+$modal = $_GET['modal'] ?? '';
+header("Location: ../../dashboard/admin.php?modal=$modal");
+exit();
+?>
+
+
