@@ -18,17 +18,17 @@ $is_locked_out     = $lockout_remaining > 0;
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css">
     <script>
-
-
-
-
-
-
-
-
-
-
-</script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'hsl(var(--primary) / <alpha-value>)',
+                        background: 'hsl(var(--background) / <alpha-value>)',
+                    }
+                }
+            }
+        }
+    </script>
     <style>
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(16px); }

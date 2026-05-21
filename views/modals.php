@@ -5,49 +5,88 @@
 
 function renderPasswordStrengthScript() { ?>
 <script>
+function initPwStrength(inputId, submitId) {
+    const input = document.getElementById(inputId);
+    const submitBtn = document.getElementById(submitId);
+    if (!input || !submitBtn) return;
 
+    const segments = [];
+    for (let i = 0; i < 5; i++) {
+        segments.push(document.getElementById(inputId + '_seg' + i));
+    }
+    const label = document.getElementById(inputId + '_lbl');
+    
+    const rules = [];
+    for (let i = 0; i < 5; i++) {
+        rules.push(document.getElementById(inputId + '_r' + i));
+    }
 
+    input.addEventListener('input', function() {
+        const val = input.value;
+        const checks = [
+            val.length >= 8,
+            /[A-Z]/.test(val),
+            /[a-z]/.test(val),
+            /[0-9]/.test(val),
+            /[^A-Za-z0-9]/.test(val)
+        ];
 
+        let score = 0;
+        checks.forEach((passed, idx) => {
+            const ruleEl = rules[idx];
+            if (ruleEl) {
+                const icon = ruleEl.querySelector('.rule-icon');
+                if (passed) {
+                    score++;
+                    if (icon) {
+                        icon.textContent = '✓';
+                        icon.className = 'rule-icon w-4 text-center font-bold text-emerald-500';
+                    }
+                    ruleEl.className = 'flex items-center gap-2 text-xs text-emerald-500 transition-colors';
+                } else {
+                    if (icon) {
+                        icon.textContent = '✗';
+                        icon.className = 'rule-icon w-4 text-center font-bold text-slate-500';
+                    }
+                    ruleEl.className = 'flex items-center gap-2 text-xs text-slate-500 transition-colors';
+                }
+            }
+        });
 
+        const colors = [
+            'rgba(255,255,255,0.07)',
+            'rgb(239, 68, 68)',
+            'rgb(249, 115, 22)',
+            'rgb(234, 179, 8)',
+            'rgb(59, 130, 246)',
+            'rgb(16, 185, 129)'
+        ];
 
+        const labelTexts = ['', 'Very Weak', 'Weak', 'Fair', 'Good', 'Strong'];
+        const labelColors = ['', 'text-red-500', 'text-orange-500', 'text-yellow-500', 'text-blue-500', 'text-emerald-500'];
 
+        segments.forEach((seg, idx) => {
+            if (seg) {
+                if (idx < score) {
+                    seg.style.background = colors[score];
+                } else {
+                    seg.style.background = 'rgba(255,255,255,0.07)';
+                }
+            }
+        });
 
+        if (label) {
+            label.textContent = labelTexts[score];
+            label.className = 'text-xs font-bold transition-colors ' + labelColors[score];
+        }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        if (score === 5) {
+            submitBtn.disabled = false;
+        } else {
+            submitBtn.disabled = true;
+        }
+    });
+}
 </script>
 <?php }
 

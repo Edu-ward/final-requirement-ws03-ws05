@@ -37,19 +37,19 @@ if ($current_role === 'superadmin') {
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="../style.css">
     <script>
-
-
-
-
-
-
-
-
-
-
-
-
-</script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'hsl(var(--primary) / <alpha-value>)',
+                        background: 'hsl(var(--background) / <alpha-value>)',
+                        card: 'hsl(var(--card) / <alpha-value>)',
+                    }
+                }
+            }
+        }
+    </script>
 </head>
 <body class="bg-background text-slate-200 min-h-screen flex" 
       x-data="{ 

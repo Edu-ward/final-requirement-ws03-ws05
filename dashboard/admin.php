@@ -111,8 +111,8 @@ $active_tab = isset($_GET['tab']) ? $_GET['tab'] : 'inventory';
             <p class="text-slate-500 mt-1" x-text="activeTab === 'inventory' ? 'Monitor stock levels, approve requests, and manage items.' : 'Manage active users and their account access.'"></p>
         </div>
         <div class="flex gap-4 w-full md:w-auto">
-            <button x-show="activeTab === 'users'" @click="addUserModalOpen = true" class="flex-1 md:flex-none bg-white/5 hover:bg-white/10 text-white font-bold py-3 px-6 rounded-2xl border border-white/10 transition-all flex items-center justify-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <button x-show="activeTab === 'users'" @click="addUserModalOpen = true" class="flex-1 md:flex-none bg-primary hover:bg-primary/90 text-white font-bold py-3 px-6 rounded-2xl shadow-lg shadow-primary/30 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
                 </svg>
                 Add User
